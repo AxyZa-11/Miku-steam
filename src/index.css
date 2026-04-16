@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --miku-main: #00bfa5;
+  --miku-sub: #33cccc;
+  --miku-ink: #1a1a2e;
+  --miku-sky: #e0f7fa;
+  --miku-pink: #ff4081;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', 'Poppins', 'Comic Sans MS', 'Microsoft YaHei UI', sans-serif;
+  color: var(--miku-ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(51, 204, 204, 0.35), transparent 35%),
+    radial-gradient(circle at 88% 82%, rgba(255, 64, 129, 0.22), transparent 32%),
+    linear-gradient(160deg, #f7fdfe 0%, #dff8fa 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.miku-panel {
+  border: 1px solid rgba(0, 191, 165, 0.25);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+}
+
+.miku-card {
+  border-radius: 24px;
+  border: 1px solid rgba(0, 191, 165, 0.28);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  padding: 0.9rem;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.miku-card:hover {
+  transform: scale(1.03) translateY(-3px);
+  border-color: rgba(0, 191, 165, 0.85);
+  box-shadow: 0 16px 36px rgba(0, 191, 165, 0.3);
+}
+
+.miku-card:active {
+  transform: scale(1.015);
+}
+
+.miku-btn {
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--miku-main), var(--miku-sub));
+  color: #fff;
+  font-weight: 800;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+
+.miku-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.miku-input {
+  width: 100%;
+  border: 1px solid rgba(0, 191, 165, 0.4);
+  border-radius: 999px;
+  padding: 0.6rem 0.9rem;
+  background: #fff;
+  outline: none;
+}
+
+.miku-input:focus {
+  border-color: var(--miku-main);
+  box-shadow: 0 0 0 4px rgba(0, 191, 165, 0.14);
+}
+
+.miku-chip {
+  border: 1px solid rgba(0, 191, 165, 0.35);
+  background: #f8ffff;
+  color: var(--miku-ink);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.miku-chip.active {
+  border-color: var(--miku-main);
+  background: rgba(0, 191, 165, 0.13);
+}
+
+.miku-logo {
+  font-weight: 900;
+  text-decoration: none;
+  color: var(--miku-ink);
+  letter-spacing: 0.02em;
+}
+
+.miku-ribbon {
+  border: 1px solid rgba(0, 191, 165, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f6ffff, #ddf7fb);
+  padding: 0.2rem 0.5rem;
+}
+
+.ticket-price {
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 64, 129, 0.55);
+  background: linear-gradient(90deg, rgba(255, 64, 129, 0.08), rgba(0, 191, 165, 0.08));
+  padding: 0.55rem 0.75rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-weight: 800;
+}
+
+.sticker {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  z-index: 2;
+  font-size: 12px;
+  color: #fff;
+  font-weight: 900;
+  background: linear-gradient(120deg, #ff4081, #00bfa5);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  transform: rotate(8deg);
+}
+
+.miku-tag {
+  border-radius: 999px;
+  border: 1px solid rgba(0, 191, 165, 0.3);
+  background: #f8ffff;
+  padding: 0.35rem 0.65rem;
+}
+
+.miku-toast {
+  position: sticky;
+  top: 84px;
+  z-index: 40;
+  width: fit-content;
+  border-radius: 999px;
+  background: var(--miku-ink);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+}
+
+.miku-bg-shape {
+  position: fixed;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  opacity: 0.22;
+  filter: blur(2px);
+}
+
+.miku-bg-left {
+  background: radial-gradient(circle, #00bfa5, transparent 70%);
+  left: -70px;
+  top: 30%;
+}
+
+.miku-bg-right {
+  background: radial-gradient(circle, #ff4081, transparent 70%);
+  right: -80px;
+  top: 58%;
+}
+
+.miku-twintail {
+  pointer-events: none;
+  position: fixed;
+  inset: auto 50% 8% auto;
+  width: 320px;
+  height: 140px;
+  opacity: 0.08;
+  transform: translateX(40%);
+  background:
+    radial-gradient(ellipse 38% 45% at 28% 46%, #00bfa5 30%, transparent 32%),
+    radial-gradient(ellipse 38% 45% at 72% 46%, #00bfa5 30%, transparent 32%),
+    radial-gradient(circle at 50% 30%, #1a1a2e 16%, transparent 17%);
+}
+
+.animate-fade-in {
+  animation: fadeIn 280ms ease;
+}
+
+.miku-spin {
+  animation: mikuSpin 1.5s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mikuSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
